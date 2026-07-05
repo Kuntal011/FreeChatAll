@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+#app{
+    height: 100dvh;
+}
+
+.conversation-item .avatar-offline::before,.avatar-online::before{
+    
+    width: 8px;
+    height: 8px;
+    top: 1%;
+    right: 2%;
+    outline-width: 1px;
+}
+
+.conversation-item .avatar-offline::before{
+    background-color: rgb(0, 0, 0);
+}
+.conversation-item .avatar-online::before{
+    background-color: limegreen;
+}
+
+.EmojiPickerReact.epr-dark-theme{
+    background-color:theme('colors.gray.800');
+}
+.EmojiPickerReact.epr-dark-theme .epr-emojis .epr-emoji-category-label{
+    background-color:theme('colors.gray.900');
+}
+/* mark down messages css */
+
+.chat-message-content {
+    line-height: 1.6;
+    word-wrap: break-word;
+}
+
+/* Headings */
+.chat-message-content h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 1rem 0;
+}
+
+.chat-message-content h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0.9rem 0;
+}
+
+.chat-message-content h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0.8rem 0;
+}
+
+/* Paragraph */
+.chat-message-content p {
+    margin: 0.5rem 0;
+}
+
+/* Links */
+.chat-message-content a {
+    color: #38bdf8;
+    text-decoration: underline;
+}
+
+/* Bold & Italic */
+.chat-message-content strong {
+    font-weight: 700;
+}
+
+.chat-message-content em {
+    font-style: italic;
+}
+
+/* Lists */
+.chat-message-content ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
+}
+
+.chat-message-content ol {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+    margin: 0.5rem 0;
+}
+
+.chat-message-content li {
+    margin: 0.25rem 0;
+}
+
+/* Blockquote */
+.chat-message-content blockquote {
+    border-left: 4px solid #475569;
+    padding-left: 1rem;
+    color: #cbd5e1;
+    margin: 1rem 0;
+    font-style: italic;
+}
+
+/* Inline code */
+.chat-message-content code {
+    background: #1e293b;
+    color: #f8fafc;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+/* Code block */
+.chat-message-content pre {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 1rem;
+    border-radius: 12px;
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+
+.chat-message-content pre code {
+    background: transparent;
+    padding: 0;
+}
+
+/* Images */
+.chat-message-content img {
+    max-width: 100%;
+    border-radius: 12px;
+    margin-top: 0.5rem;
+}
+
+/* Tables */
+.chat-message-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+.chat-message-content th,
+.chat-message-content td {
+    border: 1px solid #475569;
+    padding: 0.75rem;
+}
+
+.chat-message-content th {
+    background: #1e293b;
+    font-weight: 600;
+}
+
+/* Horizontal line */
+.chat-message-content hr {
+    border: none;
+    border-top: 1px solid #475569;
+    margin: 1rem 0;
+}
+
+/* custom css for tooltip  */
+
+/* Fix DaisyUI tooltip text */
+.tooltip::before {
+    content: attr(data-tip) !important;
+    position: absolute;
+    z-index: 9999;
+    white-space: nowrap;
+    /* background: #1f2937; */
+    background: #324157;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+/* Show on hover */
+.tooltip:hover::before {
+    opacity: 1;
+}
+
+/* Left tooltip */
+.tooltip-left::before {
+    right: calc(0% + 8px);
+    top: 50%;
+    transform: translateY(50%);
+}
+

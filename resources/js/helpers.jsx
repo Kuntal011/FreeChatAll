@@ -1,0 +1,166 @@
+export const formatMessageDateLong = (date) => {
+    const now = new Date();
+    const inputDate = new Date(date);
+
+    if (isToday(inputDate)) {
+        return inputDate.toLocaleDateString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+        });
+    } else if (isYesterday(inputDate)) {
+        return (
+            "Yesterday " +
+            inputDate.toLocaleDateString([], {
+                hour: "2-digit",
+                minute: "2-digit",
+            })
+        );
+    } else if (inputDate.getFullYear() === now.getFullYear()) {
+        return inputDate.toLocaleDateString([], {
+            day: "2-digit",
+            month: "short",
+        });
+    } else {
+        return inputDate.toLocaleDateString();
+    }
+};
+
+export const formatMessageDateShort = (date) => {
+    const now = new Date();
+    const inputDate = new Date(date);
+
+    if (isToday(inputDate)) {
+        return inputDate.toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+        });
+    } else if (isYesterday(inputDate)) {
+        return "Yesterday";
+    } else if (inputDate.getFullYear() === now.getFullYear()) {
+        return inputDate.toLocaleDateString([], {
+            day: "2-digit",
+            month: "short",
+        });
+    } else {
+        return inputDate.toLocaleDateString();
+    }
+};
+
+export const isToday = (date) => {
+    const today = new Date();
+
+    return (
+        date.getDate() === today.getDate() &&
+        date.getMonth() === today.getMonth() &&
+        date.getFullYear() === today.getFullYear()
+    );
+};
+export const isYesterday = (date) => {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    return (
+        date.getDate() === yesterday.getDate() &&
+        date.getMonth() === yesterday.getMonth() &&
+        date.getFullYear() === yesterday.getFullYear()
+    );
+};
+
+export const isImage = (attachment) => {
+    let mime = attachment.mime || attachment.type || "";
+    mime = mime.split("/");
+    return mime[0].toLowerCase() === "image";
+};
+
+export const isAudio = (attachment) => {
+    let mime = attachment.mime || attachment.type || "";
+    mime = mime.split("/");
+    return mime[0].toLowerCase() === "audio";
+};
+
+export const isVideo = (attachment) => {
+    let mime = attachment.mime || attachment.type || "";
+    mime = mime.split("/");
+    return mime[0].toLowerCase() === "video";
+};
+
+export const isPDF = (attachment) => {
+    let mime = attachment.mime || attachment.type || "";
+    // mime =mime.split('/');
+    return mime === "application/pdf";
+};
+
+export const isPreviewable = (attachment) => {
+    return (
+        isImage(attachment) ||
+        isAudio(attachment) ||
+        isPDF(attachment) ||
+        isVideo(attachment)
+    );
+};
+
+export const formatBytes = (bytes, decimals = 2) => {
+    if (bytes === 0) return "0 Bytes";
+    const k = 1024;
+    const dm = decimals < 0 ? 0 : decimals;
+    const sizes = ["Bytes", "KB", "MB", "GB", "TB"];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + " " + sizes[i];
+};
+
+export const sortSidebarConversations = (conversations = []) => {
+    return [...conversations].sort((a, b) => {
+        // latest message first
+        if (a.last_message_date && b.last_message_date) {
+            return b.last_message_date.localeCompare(a.last_message_date);
+        }
+
+        if (a.last_message_date) return -1;
+        if (b.last_message_date) return 1;
+
+        return 0;
+    });
+};
+
+export const updateConversationPreviewOnCreateMessage = (
+    conversations = [],
+    targetConversation = null,
+    message,
+) => {
+    const updated = conversations.map((conversation) => {
+        const isTarget =
+            conversation.type === targetConversation?.type &&
+            Number(conversation.id) === Number(targetConversation?.id);
+
+        if (!isTarget) return conversation;
+
+        return {
+            ...conversation,
+            last_message: message.message,
+            last_message_date: message.created_at,
+        };
+    });
+
+    return updated;
+};
+export const updateConversationPreviewOnDeleteMessage = (
+    conversations = [],
+    targetConversation = null,
+    message,
+) => {
+    const updated = conversations.map((conversation) => {
+        const isTarget =
+            conversation.type === targetConversation?.type &&
+            Number(conversation.id) === Number(targetConversation?.id);
+
+        if (!isTarget) return conversation;
+
+        return {
+            ...conversation,
+            last_message: message.message,
+            last_message_date: message.created_at,
+        };
+    });
+
+    return updated;
+};
